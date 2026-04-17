@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>4毒チェック</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 20px; }
+    button { margin: 10px; padding: 15px; font-size: 16px; }
+    .result { margin-top: 20px; font-size: 20px; }
+  </style>
+</head>
+<body>
+
+<h1>🌿4毒チェック</h1>
+
+<p>今日食べたものチェック👇</p>
+
+<button onclick="toggle('sugar')">砂糖</button>
+<button onclick="toggle('oil')">油</button>
+<button onclick="toggle('dairy')">乳製品</button>
+<button onclick="toggle('wheat')">小麦</button>
+
+<div class="result" id="result"></div>
+
+<script>
+let selected = {
+  sugar: false,
+  oil: false,
+  dairy: false,
+  wheat: false
+};
+
+function toggle(item) {
+  selected[item] = !selected[item];
+  update();
+}
+
+function update() {
+  let count = Object.values(selected).filter(v => v).length;
+
+  let message = "";
+
+  if (count === 0) message = "神レベル✨その調子！";
+  else if (count === 1) message = "いい感じ👍";
+  else if (count === 2) message = "ちょい意識してみよ🌿";
+  else message = "見直しチャンスやで😂";
+
+  document.getElementById("result").innerText =
+    `チェック数：${count}\n${message}`;
+}
+</script>
+
+</body>
+</html>
